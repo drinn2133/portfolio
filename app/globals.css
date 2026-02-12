@@ -1,0 +1,39 @@
+/* Smooth scroll when using anchor links (e.g. nav) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Leave space for sticky nav so sections don’t scroll too far */
+#about,
+#skills,
+#gallery,
+#certifications,
+#contact {
+  scroll-margin-top: 5rem;
+}
+
+/* Gray theme – not pure black */
+.darkTheme {
+  background-color: #262626;
+  color: #e5e5e5;
+  position: relative;
+}
+
+/* Faint particle/dot background (subtle, minimal) */
+.darkTheme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Keep all app content above the particle layer */
+.darkTheme > * {
+  position: relative;
+  z-index: 1;
+}
